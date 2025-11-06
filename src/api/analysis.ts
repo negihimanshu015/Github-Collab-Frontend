@@ -1,0 +1,68 @@
+import apiClient from './client'
+import { ApiResponse } from '@/types/api'
+import {
+  CodeReviewRequest,
+  CodeReviewResponse,
+  DocumentationRequest,
+  DocumentationResponse,
+  BugDetectionRequest,
+  BugDetectionResponse,
+  RepositoryAnalysisRequest,
+  RepositoryAnalysisResponse,
+} from '@/types/analysis'
+
+export const codeReview = async (
+  data: CodeReviewRequest
+): Promise<ApiResponse<CodeReviewResponse>> => {
+  const response = await apiClient.post<ApiResponse<CodeReviewResponse>>(
+    '/api/v1/analyze/code-review',
+    data
+  )
+  return response.data
+}
+
+export const generateDocumentation = async (
+  data: DocumentationRequest
+): Promise<ApiResponse<DocumentationResponse>> => {
+  const response = await apiClient.post<ApiResponse<DocumentationResponse>>(
+    '/api/v1/analyze/documentation',
+    data
+  )
+  return response.data
+}
+
+export const detectBugs = async (
+  data: BugDetectionRequest
+): Promise<ApiResponse<BugDetectionResponse>> => {
+  const response = await apiClient.post<ApiResponse<BugDetectionResponse>>(
+    '/api/v1/analyze/bug-detection',
+    data
+  )
+  return response.data
+}
+
+export const analyzeRepository = async (
+  data: RepositoryAnalysisRequest
+): Promise<ApiResponse<RepositoryAnalysisResponse>> => {
+  const response = await apiClient.post(
+    '/api/v1/repo/analyze-complete',
+    data
+  )
+
+  const payload = response.data as any
+
+  // Normalize backend response to RepositoryAnalysisResponse
+  const normalized: RepositoryAnalysisResponse = {
+    analysis: payload?.data?.overall_analysis ?? payload?.overall_analysis ?? payload?.data?.analysis ?? payload?.analysis ?? '',
+    statistics: ((): RepositoryAnalysisResponse['statistics'] => {
+      const filesAnalyzed = payload?.data?.files_analyzed ?? payload?.files_analyzed
+      if (typeof filesAnalyzed === 'number') {
+        return { total_files: filesAnalyzed, languages: {}, total_lines: 0 }
+      }
+      return undefined
+    })(),
+  }
+
+  return { data: normalized }
+}
+
