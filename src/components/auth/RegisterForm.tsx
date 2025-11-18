@@ -2,10 +2,11 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { registerSchema } from '@/utils/validation'
 import { UserCreate } from '@/types/auth'
-import Input from '@/components/ui/Input'
-import Button from '@/components/ui/Button'
+import { Input } from '@/components/ui/Input'
+import { Button } from '@/components/ui/Button'
 import ErrorMessage from '@/components/common/ErrorMessage'
 import { useAuth } from '@/hooks/useAuth'
+import { Loader2 } from 'lucide-react'
 
 export default function RegisterForm() {
   const { register: registerUser, isLoading, error } = useAuth()
@@ -23,7 +24,7 @@ export default function RegisterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       {error && (
         <ErrorMessage
           message={
@@ -44,10 +45,10 @@ export default function RegisterForm() {
           type="email"
           placeholder="you@example.com"
           {...register('email')}
-          className={errors.email ? 'border-destructive' : ''}
+          className={`transition ${errors.email ? 'border-destructive focus:ring-destructive' : 'focus:ring-primary'}`}
         />
         {errors.email && (
-          <p className="text-sm text-destructive">{errors.email.message}</p>
+          <p className="text-xs text-destructive">{errors.email.message}</p>
         )}
       </div>
       <div className="space-y-2">
@@ -59,10 +60,10 @@ export default function RegisterForm() {
           type="password"
           placeholder="••••••••"
           {...register('password')}
-          className={errors.password ? 'border-destructive' : ''}
+          className={`transition ${errors.password ? 'border-destructive focus:ring-destructive' : 'focus:ring-primary'}`}
         />
         {errors.password && (
-          <p className="text-sm text-destructive">{errors.password.message}</p>
+          <p className="text-xs text-destructive">{errors.password.message}</p>
         )}
       </div>
       <div className="space-y-2">
@@ -74,14 +75,21 @@ export default function RegisterForm() {
           type="text"
           placeholder="your-username"
           {...register('github_username')}
-          className={errors.github_username ? 'border-destructive' : ''}
+          className={`transition ${errors.github_username ? 'border-destructive focus:ring-destructive' : 'focus:ring-primary'}`}
         />
         {errors.github_username && (
-          <p className="text-sm text-destructive">{errors.github_username.message}</p>
+          <p className="text-xs text-destructive">{errors.github_username.message}</p>
         )}
       </div>
-      <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? 'Registering...' : 'Register'}
+      <Button type="submit" className="w-full gap-2" disabled={isLoading}>
+        {isLoading ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Registering...
+          </>
+        ) : (
+          'Register'
+        )}
       </Button>
     </form>
   )

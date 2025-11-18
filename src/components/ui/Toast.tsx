@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { X, CheckCircle, AlertCircle, Info } from 'lucide-react'
 import { cn } from '@/utils/helpers'
-import Button from './Button'
+import { Button } from './Button'
 
 export type ToastType = 'success' | 'error' | 'info'
 

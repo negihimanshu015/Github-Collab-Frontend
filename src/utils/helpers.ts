@@ -29,3 +29,7 @@ export function extractRepoInfo(url: string): { owner: string; repo: string } | 
   return null
 }
 
+export function toFullName(url: string): string {
+  const parts = url.replace(/\/+$/, "").split("/");
+  return `${parts[parts.length - 2]}/${parts[parts.length - 1]}`;
+}

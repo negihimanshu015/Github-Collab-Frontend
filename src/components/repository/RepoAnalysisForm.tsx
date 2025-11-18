@@ -2,8 +2,8 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { repositoryAnalysisSchema } from '@/utils/validation'
 import { RepositoryAnalysisRequest } from '@/types/analysis'
-import Input from '@/components/ui/Input'
-import Button from '@/components/ui/Button'
+import { Input } from '@/components/ui/Input'
+import { Button } from '@/components/ui/Button'
 import ErrorMessage from '@/components/common/ErrorMessage'
 
 interface RepoAnalysisFormProps {

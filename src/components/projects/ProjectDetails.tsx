@@ -44,7 +44,7 @@ export default function ProjectDetails({ projectId }: ProjectDetailsProps) {
           <CardTitle className="flex items-center justify-between">
             <span>{projectData.name}</span>
             <a
-              href={projectData.github_repo_url}
+              href={projectData.github_repo}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline flex items-center gap-1"
@@ -62,12 +62,12 @@ export default function ProjectDetails({ projectId }: ProjectDetailsProps) {
             <p>
               <span className="font-medium">Repository:</span>{' '}
               <a
-                href={projectData.github_repo_url}
+                href={projectData.github_repo}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline"
               >
-                {projectData.github_repo_url}
+                {projectData.github_repo}
               </a>
             </p>
             <p>

@@ -10,8 +10,8 @@ export const createProject = async (
   return response.data
 }
 
-export const getProjects = async (): Promise<ApiResponse<Project[]>> => {
-  const response = await apiClient.get<ApiResponse<Project[]>>('/api/v1/projects')
+export const getProjects = async (): Promise<Project[]> => {
+  const response = await apiClient.get<Project[]>('/api/v1/projects')
   return response.data
 }
 

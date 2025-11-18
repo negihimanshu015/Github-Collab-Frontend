@@ -2,142 +2,135 @@ import { useQuery } from '@tanstack/react-query'
 import { getProjects } from '@/api/projects'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Link } from 'react-router-dom'
-import Button from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { useAuthStore } from '@/store/authStore'
 import LoadingSpinner from '@/components/common/LoadingSpinner'
-import { Code, FolderGit2, FileCode, GitBranch } from 'lucide-react'
+import { Code, FolderGit2, GitBranch, ArrowRight } from 'lucide-react'
 
 export default function DashboardPage() {
   const { user } = useAuthStore()
+  
   const { data, isLoading } = useQuery({
     queryKey: ['projects'],
     queryFn: getProjects,
   })
 
-  const projects = data?.data || []
+  const projects = data ?? []
+
   const recentProjects = projects.slice(0, 3)
 
+  const quickActions = [
+    {
+      title: 'Run code review',
+      description: 'Kick off a targeted code quality analysis',
+      to: '/analysis',
+      icon: Code,
+    },
+    {
+      title: 'Sync repositories',
+      description: 'Connect or refresh a GitHub repository',
+      to: '/repository',
+      icon: GitBranch,
+    },
+    {
+      title: 'Create project',
+      description: 'Start tracking a new repository or workspace',
+      to: '/projects',
+      icon: FolderGit2,
+    },
+  ]
+
   return (
-    <div className="container py-8 space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold">Welcome back, {user?.github_username || user?.email}!</h1>
-        <p className="text-muted-foreground mt-2">
-          Manage your projects and analyze your code with AI-powered tools.
-        </p>
-      </div>
+    <div className="min-h-screen  py-10 px-4 text-slate-900">
+      <div className="mx-auto max-w-6xl space-y-10 rounded-[32px] bg-white/95 p-8 shadow-lg shadow-slate-200/60">
+        <section className="space-y-3 rounded-3xl bg-white p-6">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary/70">Dashboard</p>
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900">
+            Welcome back,&nbsp;
+            <span className="text-primary">
+              {user?.github_username || user?.email}
+            </span>
+          </h1>
+          <p className="max-w-2xl text-base text-slate-500">
+            Stay on top of your GitHub projects, run AI-powered analysis, and navigate quickly to the tools you need.
+          </p>
+        </section>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Projects</CardTitle>
-            <FolderGit2 className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{projects.length}</div>
-            <p className="text-xs text-muted-foreground">Total projects</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Quick Actions</CardTitle>
-            <Code className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">4</div>
-            <p className="text-xs text-muted-foreground">Analysis types</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Code Analysis</CardTitle>
-            <FileCode className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">AI</div>
-            <p className="text-xs text-muted-foreground">Powered analysis</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">GitHub</CardTitle>
-            <GitBranch className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">∞</div>
-            <p className="text-xs text-muted-foreground">Repositories</p>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Projects</CardTitle>
-            <CardDescription>Your most recently created projects</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {isLoading ? (
-              <LoadingSpinner />
-            ) : recentProjects.length === 0 ? (
-              <div className="space-y-4">
-                <p className="text-muted-foreground">No projects yet. Create your first project!</p>
-                <Link to="/projects">
-                  <Button>Create Project</Button>
+        <section className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+          <Card className="border-0 bg-white shadow-sm">
+            <CardHeader className="pb-4">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <CardTitle className="text-xl text-slate-900">Recent Projects</CardTitle>
+                  <CardDescription>Jump back into what you were working on</CardDescription>
+                </div>
+                <Link to="/projects" aria-label="View all projects">
+                  <ArrowRight className="h-5 w-5 text-primary transition hover:translate-x-1" />
                 </Link>
               </div>
-            ) : (
-              <div className="space-y-2">
-                {recentProjects.map((project) => (
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <LoadingSpinner />
+              ) : recentProjects.length === 0 ? (
+                <div className="space-y-4 rounded-2xl border border-dashed border-slate-200 p-6 text-center">
+                  <p className="text-slate-500">No projects yet. Create your first project to get started.</p>
+                  <Link to="/projects">
+                    <Button>Create Project</Button>
+                  </Link>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {recentProjects.map((project) => (
+                    <Link
+                      key={project.id}
+                      to={`/projects/${project.id}`}
+                      className="flex items-center justify-between rounded-2xl border border-transparent bg-slate-50 p-4 transition hover:border-primary/20 hover:bg-white"
+                    >
+                      <div>
+                        <p className="font-semibold text-slate-900">{project.name}</p>
+                        <p className="text-xs text-slate-500">{project.github_repo}</p>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-slate-400" />
+                    </Link>
+                  ))}
+                  <Link to="/projects" className="block pt-2">
+                    <Button variant="outline" className="w-full border-slate-200 text-slate-900 hover:bg-slate-50">
+                      View All Projects
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <div className="space-y-6">
+            <Card className="border-0 bg-white shadow-sm">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-lg text-slate-900">Quick Actions</CardTitle>
+                <CardDescription>Start something new in a couple of clicks</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {quickActions.map(({ title, description, to, icon: Icon }) => (
                   <Link
-                    key={project.id}
-                    to={`/projects/${project.id}`}
-                    className="block p-3 rounded-md border hover:bg-accent transition-colors"
+                    key={title}
+                    to={to}
+                    className="flex items-center gap-3 rounded-2xl border border-slate-100 p-4 transition hover:border-primary/30 hover:bg-slate-50"
                   >
-                    <p className="font-medium">{project.name}</p>
-                    <p className="text-sm text-muted-foreground">{project.github_repo_url}</p>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="font-medium text-slate-900">{title}</p>
+                      <p className="text-xs text-slate-500">{description}</p>
+                    </div>
                   </Link>
                 ))}
-                <Link to="/projects" className="block mt-4">
-                  <Button variant="outline" className="w-full">
-                    View All Projects
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Quick Links</CardTitle>
-            <CardDescription>Navigate to different sections</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              <Link to="/analysis">
-                <Button variant="outline" className="w-full justify-start">
-                  <Code className="mr-2 h-4 w-4" />
-                  Code Analysis
-                </Button>
-              </Link>
-              <Link to="/repository">
-                <Button variant="outline" className="w-full justify-start">
-                  <FolderGit2 className="mr-2 h-4 w-4" />
-                  Repository Analysis
-                </Button>
-              </Link>
-              <Link to="/projects">
-                <Button variant="outline" className="w-full justify-start">
-                  <FileCode className="mr-2 h-4 w-4" />
-                  Manage Projects
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
     </div>
   )

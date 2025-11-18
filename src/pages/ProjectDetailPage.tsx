@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom'
 import ProjectDetails from '@/components/projects/ProjectDetails'
 import { Link } from 'react-router-dom'
-import Button from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
 import { ArrowLeft } from 'lucide-react'
 
 export default function ProjectDetailPage() {
@@ -12,7 +12,7 @@ export default function ProjectDetailPage() {
   }
 
   return (
-    <div className="container py-8">
+    <div>
       <Link to="/projects">
         <Button variant="ghost" className="mb-4">
           <ArrowLeft className="mr-2 h-4 w-4" />

@@ -33,12 +33,19 @@ export const getUserRepos = async (
 }
 
 export const getRepoContent = async (
-  repoUrl: string,
+  repo: string,  
   path: string = ''
 ): Promise<ApiResponse<RepoContent[]>> => {
   const response = await apiClient.get<ApiResponse<RepoContent[]>>(
-    `/api/v1/repo/content?repo_url=${encodeURIComponent(repoUrl)}&path=${encodeURIComponent(path)}`
-  )
-  return response.data
-}
+    '/api/v1/repo/content',
+    {
+      params: {
+        repo_url: repo,
+        path: path || ''
+      }
+    }
+  );
+
+  return response.data;
+};
 

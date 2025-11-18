@@ -2,8 +2,8 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { projectSchema } from '@/utils/validation'
 import { ProjectCreate } from '@/types/project'
-import Input from '@/components/ui/Input'
-import Button from '@/components/ui/Button'
+import { Input } from '@/components/ui/Input'
+import { Button } from '@/components/ui/Button'
 import ErrorMessage from '@/components/common/ErrorMessage'
 
 interface ProjectFormProps {
@@ -31,6 +31,8 @@ export default function ProjectForm({ onSubmit, isLoading, error, onCancel }: Pr
           }
         />
       )}
+
+      {/* Name */}
       <div className="space-y-2">
         <label htmlFor="name" className="text-sm font-medium">
           Project Name
@@ -45,6 +47,8 @@ export default function ProjectForm({ onSubmit, isLoading, error, onCancel }: Pr
           <p className="text-sm text-destructive">{errors.name.message}</p>
         )}
       </div>
+
+      {/* Description */}
       <div className="space-y-2">
         <label htmlFor="description" className="text-sm font-medium">
           Description (Optional)
@@ -55,21 +59,25 @@ export default function ProjectForm({ onSubmit, isLoading, error, onCancel }: Pr
           {...register('description')}
         />
       </div>
+
+      {/* GitHub Repo */}
       <div className="space-y-2">
-        <label htmlFor="github_repo_url" className="text-sm font-medium">
+        <label htmlFor="github_repo" className="text-sm font-medium">
           GitHub Repository URL
         </label>
         <Input
-          id="github_repo_url"
+          id="github_repo"
           type="url"
           placeholder="https://github.com/owner/repo"
-          {...register('github_repo_url')}
-          className={errors.github_repo_url ? 'border-destructive' : ''}
+          {...register('github_repo')}
+          className={errors.github_repo ? 'border-destructive' : ''}
         />
-        {errors.github_repo_url && (
-          <p className="text-sm text-destructive">{errors.github_repo_url.message}</p>
+        {errors.github_repo && (
+          <p className="text-sm text-destructive">{errors.github_repo.message}</p>
         )}
       </div>
+
+      {/* Buttons */}
       <div className="flex gap-2">
         <Button type="submit" className="flex-1" disabled={isLoading}>
           {isLoading ? 'Creating...' : 'Create Project'}
@@ -83,4 +91,3 @@ export default function ProjectForm({ onSubmit, isLoading, error, onCancel }: Pr
     </form>
   )
 }
-

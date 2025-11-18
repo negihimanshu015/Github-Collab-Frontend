@@ -5,8 +5,8 @@ import { BugDetectionRequest } from '@/types/analysis'
 import { useQuery } from '@tanstack/react-query'
 import { getProjects } from '@/api/projects'
 import CodeEditor from './CodeEditor'
-import Input from '@/components/ui/Input'
-import Button from '@/components/ui/Button'
+import { Input } from '@/components/ui/Input'
+import { Button } from '@/components/ui/Button'
 import ErrorMessage from '@/components/common/ErrorMessage'
 import AnalysisResult from './AnalysisResult'
 
@@ -28,7 +28,7 @@ export default function BugDetectionForm({
     queryFn: getProjects,
   })
 
-  const projects = projectsData?.data || []
+  const projects = projectsData ?? []
 
   const {
     register,

@@ -11,32 +11,46 @@ import {
   RepositoryAnalysisResponse,
 } from '@/types/analysis'
 
-export const codeReview = async (
-  data: CodeReviewRequest
-): Promise<ApiResponse<CodeReviewResponse>> => {
-  const response = await apiClient.post<ApiResponse<CodeReviewResponse>>(
-    '/api/v1/analyze/code-review',
-    data
-  )
+export const codeReview = async (data: CodeReviewRequest): Promise<CodeReviewResponse> => {
+  const payload = {
+    code: data.code_snippet,
+    context: data.context,
+    project_id: data.project_id ? Number(data.project_id) : undefined,
+  }
+
+  const response = await apiClient.post<CodeReviewResponse>('/api/v1/analyze/code-review', payload)
   return response.data
 }
 
 export const generateDocumentation = async (
   data: DocumentationRequest
-): Promise<ApiResponse<DocumentationResponse>> => {
-  const response = await apiClient.post<ApiResponse<DocumentationResponse>>(
+): Promise<DocumentationResponse> => {
+  const payload = {
+    code: data.code_snippet,
+    context: data.context,
+    project_id: data.project_id ? Number(data.project_id) : undefined,
+  }
+
+  const response = await apiClient.post<DocumentationResponse>(
     '/api/v1/analyze/documentation',
-    data
+    payload
   )
   return response.data
 }
 
+
 export const detectBugs = async (
   data: BugDetectionRequest
-): Promise<ApiResponse<BugDetectionResponse>> => {
-  const response = await apiClient.post<ApiResponse<BugDetectionResponse>>(
+): Promise<BugDetectionResponse> => {
+  const payload = {
+    code: data.code_snippet,
+    context: data.context,
+    project_id: data.project_id ? Number(data.project_id) : undefined,
+  }
+
+  const response = await apiClient.post<BugDetectionResponse>(
     '/api/v1/analyze/bug-detection',
-    data
+    payload
   )
   return response.data
 }

@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import { GitHubRepo } from '@/api/repository'
 import { FolderGit2, Search, FileText } from 'lucide-react'
+import { toFullName } from '@/utils/helpers'
 
 export default function RepositoryPage() {
   const [activeTab, setActiveTab] = useState('analyze')
@@ -29,32 +30,32 @@ export default function RepositoryPage() {
   }
 
   const handleSelectRepo = (repo: GitHubRepo) => {
-    setSelectedRepoUrl(repo.html_url)
-    setActiveTab('analyze')
-  }
+  setSelectedRepoUrl(toFullName(repo.html_url));
+  setActiveTab('analyze');
+  };
 
   return (
-    <div className="container py-8">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold">Repository Analysis</h1>
-        <p className="text-muted-foreground mt-2">
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-bold tracking-tight">Repository Analysis</h1>
+        <p className="text-lg text-muted-foreground">
           Analyze GitHub repositories, browse files, and view your repositories
         </p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="analyze">
-            <Search className="mr-2 h-4 w-4" />
-            Analyze Repository
+        <TabsList className="grid w-full grid-cols-3 bg-muted/50 p-1">
+          <TabsTrigger value="analyze" className="gap-2">
+            <Search className="h-4 w-4" />
+            <span className="hidden sm:inline">Analyze</span>
           </TabsTrigger>
-          <TabsTrigger value="browse">
-            <FolderGit2 className="mr-2 h-4 w-4" />
-            Browse Repository
+          <TabsTrigger value="browse" className="gap-2">
+            <FolderGit2 className="h-4 w-4" />
+            <span className="hidden sm:inline">Browse</span>
           </TabsTrigger>
-          <TabsTrigger value="repos">
-            <FileText className="mr-2 h-4 w-4" />
-            My Repositories
+          <TabsTrigger value="repos" className="gap-2">
+            <FileText className="h-4 w-4" />
+            <span className="hidden sm:inline">Repositories</span>
           </TabsTrigger>
         </TabsList>
 

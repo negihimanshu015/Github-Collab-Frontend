@@ -14,7 +14,7 @@ export const registerSchema = z.object({
 export const projectSchema = z.object({
   name: z.string().min(1, 'Project name is required'),
   description: z.string().optional(),
-  github_repo_url: z
+  github_repo: z
     .string()
     .url('Invalid URL')
     .refine(

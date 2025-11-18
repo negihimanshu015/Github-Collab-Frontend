@@ -26,21 +26,36 @@ export default function AnalysisPage() {
   const codeReviewMutation = useMutation({
     mutationFn: (data: CodeReviewRequest) => codeReview(data),
     onSuccess: (response) => {
-      setCodeReviewResult(JSON.stringify(response.data, null, 2))
+      setCodeReviewResult(response.review ?? JSON.stringify(response, null, 2))
     },
   })
-
+  
   const documentationMutation = useMutation({
     mutationFn: (data: DocumentationRequest) => generateDocumentation(data),
     onSuccess: (response) => {
-      setDocumentationResult(response.data.documentation)
+      setDocumentationResult(response.documentation)
     },
   })
-
+  
   const bugDetectionMutation = useMutation({
     mutationFn: (data: BugDetectionRequest) => detectBugs(data),
     onSuccess: (response) => {
-      setBugDetectionResult(JSON.stringify(response.data, null, 2))
+      const formatted =
+        Array.isArray(response.bugs)
+          ? [
+              response.summary ? `**Summary:** ${response.summary}` : '',
+              '',
+              '**Bugs:**',
+              ...response.bugs.map(
+                (bug, idx) =>
+                  `- (#${idx + 1}) Line ${bug.line} • ${bug.severity.toUpperCase()}\n  ${bug.description}\n  _Suggestion:_ ${bug.suggestion}`
+              ),
+            ]
+              .filter(Boolean)
+              .join('\n')
+          : response.bugs ?? 'No bugs reported.'
+  
+      setBugDetectionResult(formatted)
     },
   })
 
@@ -57,32 +72,32 @@ export default function AnalysisPage() {
   }
 
   return (
-    <div className="container py-8">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold">Code Analysis</h1>
-        <p className="text-muted-foreground mt-2">
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-bold tracking-tight">Code Analysis</h1>
+        <p className="text-lg text-muted-foreground">
           Analyze your code with AI-powered tools for reviews, documentation, and bug detection
         </p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="code-review">
-            <Code className="mr-2 h-4 w-4" />
-            Code Review
+        <TabsList className="grid w-full grid-cols-3 bg-muted/50 p-1">
+          <TabsTrigger value="code-review" className="gap-2">
+            <Code className="h-4 w-4" />
+            <span className="hidden sm:inline">Code Review</span>
           </TabsTrigger>
-          <TabsTrigger value="documentation">
-            <FileText className="mr-2 h-4 w-4" />
-            Documentation
+          <TabsTrigger value="documentation" className="gap-2">
+            <FileText className="h-4 w-4" />
+            <span className="hidden sm:inline">Documentation</span>
           </TabsTrigger>
-          <TabsTrigger value="bug-detection">
-            <Bug className="mr-2 h-4 w-4" />
-            Bug Detection
+          <TabsTrigger value="bug-detection" className="gap-2">
+            <Bug className="h-4 w-4" />
+            <span className="hidden sm:inline">Bug Detection</span>
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="code-review" className="mt-6">
-          <Card>
+          <Card className="border-border/50 bg-gradient-to-br from-card to-card/80">
             <CardHeader>
               <CardTitle>Code Review</CardTitle>
               <CardDescription>
