@@ -125,33 +125,6 @@ The frontend integrates with the GitHub Collaboration Backend API. Make sure the
 - **Repository Browser**: Navigate through repository files and folders
 - **GitHub Repositories**: View and select from your GitHub repositories
 
-## Architecture Diagrams
-
-- Use Case Diagram: `docs/use-case-diagram.md`
-- Data Flow Diagram: `docs/data-flow-diagram.md`
-- Activity Diagram: `docs/activity-diagram.md`
-- ER Diagram: `docs/er-diagram.md`
-
-## References
-
-- References (APA 7th): `docs/references.md`
-
-## Development
-
-### Code Style
-
-- ESLint for linting
-- Prettier for code formatting
-- TypeScript for type safety
-
-### Adding New Features
-
-1. Create types in `src/types/`
-2. Add API functions in `src/api/`
-3. Create components in `src/components/`
-4. Add pages in `src/pages/`
-5. Update routes in `src/routes/AppRoutes.tsx`
-
 ## Building for Production
 
 ```bash
