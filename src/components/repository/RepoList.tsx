@@ -13,7 +13,7 @@ export default function RepoList({ onSelectRepo }: RepoListProps) {
   const { user } = useAuthStore()
   const username = user?.github_username || ''
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ['user-repos', username],
     queryFn: () => getUserRepos(username),
     enabled: !!username,
@@ -21,10 +21,28 @@ export default function RepoList({ onSelectRepo }: RepoListProps) {
 
   const repos = data?.data || []
 
+  if (!username) {
+    return (
+      <div className="text-center py-12">
+        <p className="text-muted-foreground">
+          GitHub username not found. Please log out and log back in, or update your profile.
+        </p>
+      </div>
+    )
+  }
+
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-12">
         <LoadingSpinner size="lg" />
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div className="text-center py-12 text-destructive">
+        <p>Error loading repositories: {error instanceof Error ? error.message : 'Unknown error'}</p>
       </div>
     )
   }

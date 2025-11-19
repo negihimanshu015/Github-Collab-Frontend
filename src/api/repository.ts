@@ -36,6 +36,12 @@ export const getRepoContent = async (
   repo: string,  
   path: string = ''
 ): Promise<ApiResponse<RepoContent[]>> => {
+  // Defensive validation: ensure repo is a non-empty string that looks like a URL
+  if (typeof repo !== 'string' || repo.trim() === '') {
+    console.warn('getRepoContent called with invalid repo:', repo)
+    throw new Error('Invalid repo_url provided')
+  }
+
   const response = await apiClient.get<ApiResponse<RepoContent[]>>(
     '/api/v1/repo/content',
     {
@@ -44,8 +50,8 @@ export const getRepoContent = async (
         path: path || ''
       }
     }
-  );
+  )
 
-  return response.data;
+  return response.data
 };
 

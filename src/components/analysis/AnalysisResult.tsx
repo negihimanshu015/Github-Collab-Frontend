@@ -7,8 +7,11 @@ interface AnalysisResultProps {
 }
 
 export default function AnalysisResult({ result }: AnalysisResultProps) {
-  // Check if result contains code blocks
-  const hasCodeBlocks = result.includes('```')
+  // Clean up the result if it's wrapped in markdown code blocks
+  const cleanResult = result
+    .replace(/^```markdown\s*/, '')
+    .replace(/^```\s*/, '')
+    .replace(/\s*```$/, '')
 
   return (
     <Card>
@@ -16,13 +19,7 @@ export default function AnalysisResult({ result }: AnalysisResultProps) {
         <CardTitle>Analysis Result</CardTitle>
       </CardHeader>
       <CardContent>
-        {hasCodeBlocks ? (
-          <div className="space-y-4">
-            <MarkdownRenderer content={result} />
-          </div>
-        ) : (
-          <MarkdownRenderer content={result} />
-        )}
+        <MarkdownRenderer content={cleanResult} />
       </CardContent>
     </Card>
   )

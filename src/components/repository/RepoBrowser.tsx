@@ -18,8 +18,9 @@ export default function RepoBrowser({ repoUrl }: RepoBrowserProps) {
 
   const { data, isLoading } = useQuery({
     queryKey: ['repo-content', repoUrl, currentPath],
-    queryFn: () => getRepoContent(repoUrl, currentPath),
-    enabled: !!repoUrl,
+    queryFn: () => getRepoContent(String(repoUrl), currentPath),
+    // Only enable the repo content query when we have a likely valid URL string
+    enabled: Boolean(repoUrl && typeof repoUrl === 'string' && repoUrl.startsWith('http')),
   })
 
   const contents = data?.data || []
